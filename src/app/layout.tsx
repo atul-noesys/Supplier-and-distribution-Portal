@@ -14,6 +14,8 @@ import { AppInitializer } from '@/components/common/AppInitializer';
 import { Suspense } from 'react';
 import { Metadata } from 'next';
 
+export const runtime = "edge";
+
 export const metadata: Metadata = {
   title: "Infoveave - Supplier and Distributor Portal",
   description:
