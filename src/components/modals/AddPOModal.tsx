@@ -646,15 +646,15 @@ function AddPOModalContent({ isOpen, onClose, onSuccess, initialData }: AddPOMod
                 <div className="border border-gray-300 dark:border-gray-600 rounded overflow-hidden">
                   {/* Table Header - Fixed */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.6fr 1fr 0.8fr 1fr 0.8fr 0.8fr 1fr 0.7fr', gap: '0' }}>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-r border-gray-200 dark:border-gray-700">Item Code</div>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-r border-gray-200 dark:border-gray-700">Item Name</div>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-r border-gray-200 dark:border-gray-700">Unit Price</div>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-r border-gray-200 dark:border-gray-700">Qty</div>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-r border-gray-200 dark:border-gray-700">Total</div>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-r border-gray-200 dark:border-gray-700">PO #</div>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-r border-gray-200 dark:border-gray-700">Supplier ID</div>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-r border-gray-200 dark:border-gray-700">Supplier</div>
-                    <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider col-span-1 border-l border-gray-200 dark:border-gray-700">Actions</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-r border-blue-900 dark:border-blue-800">Item Code</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-r border-blue-900 dark:border-blue-800">Item Name</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-r border-blue-900 dark:border-blue-800">Unit Price</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-r border-blue-900 dark:border-blue-800">Qty</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-r border-blue-900 dark:border-blue-800">Total</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-r border-blue-900 dark:border-blue-800">PO #</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-r border-blue-900 dark:border-blue-800">Supplier ID</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-r border-blue-900 dark:border-blue-800">Supplier</div>
+                    <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider col-span-1 border-l border-blue-900 dark:border-blue-800">Actions</div>
                   </div>
 
                   {/* Table Body - Scrollable */}

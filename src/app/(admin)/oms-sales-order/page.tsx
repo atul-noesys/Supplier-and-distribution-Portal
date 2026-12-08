@@ -206,15 +206,15 @@ export default observer(function SalesOrderPage() {
               <div className="w-full">
                 <table className="w-full table-fixed">
                   <thead>
-                    <tr className="border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70">
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">OMS Order</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">SAP Order</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Order Date</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Total SKUs</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Order Qty</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Gross Value</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Credit Status</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Status</th>
+                    <tr className="border-b border-blue-900 bg-blue-800 dark:bg-blue-700">
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">OMS Order</th>
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">SAP Order</th>
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">Order Date</th>
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">Total SKUs</th>
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">Order Qty</th>
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">Gross Value</th>
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">Credit Status</th>
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">Status</th>
                     </tr>
                   </thead>
                   <tbody>

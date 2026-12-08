@@ -2048,7 +2048,7 @@ export const WarehouseVisualization: React.FC<WarehouseVisualizationProps> = ({
           {/* Fixed Header */}
           <div className="overflow-hidden">
             <table className="w-full border-collapse text-sm">
-              <thead className="border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70 text-gray-500 dark:text-gray-400">
+              <thead className="border-b border-blue-900 bg-blue-800 dark:bg-blue-700 text-white">
                 <tr>
                   <th className="px-4 py-2 text-left font-semibold w-[10%]">Item Code</th>
                   <th className="px-4 py-2 text-left font-semibold w-[50%]">Item Description</th>

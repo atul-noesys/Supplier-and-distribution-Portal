@@ -704,18 +704,18 @@ export default observer(function DeliveryPage() {
                             <div className="w-full">
                                 <table className="delivery-table w-full table-fixed">
                                     <thead>
-                                        <tr className="border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70">
+                                        <tr className="border-b border-blue-900 bg-blue-800 dark:bg-blue-700">
                                             {columns.map((col) => (
                                                 <th
                                                     key={col}
-                                                    className="px-2 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider"
+                                                    className="px-2 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider"
                                                 >
                                                     {col
                                                         .replace(/_/g, " ")
                                                         .replace(/\b\w/g, (l) => l.toUpperCase())}
                                                 </th>
                                             ))}
-                                            <th className="px-2 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
+                                            <th className="px-2 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">
                                                 Actions
                                             </th>
                                         </tr>

@@ -774,32 +774,32 @@ export default observer(function PurchaseOrderPage() {
               <div className="w-full">
                 <table className="w-full table-fixed">
                   <thead>
-                    <tr className="border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70">
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
+                    <tr className="border-b border-blue-900 bg-blue-800 dark:bg-blue-700">
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">
                         PO Number
                       </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">
                         Issue Date
                       </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">
                         Status
                       </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">
                         Supplier Name
                       </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">
                         Document
                       </th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
+                      <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider">
                         Remarks
                       </th>
                       {user?.roleId !== 10 && (
-                        <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider" style={{ width: '100px' }}>
+                        <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider" style={{ width: '100px' }}>
                           Actions
                         </th>
                       )}
                       {user?.roleId === 10 && (
-                        <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider" style={{ width: '175px' }}>
+                        <th className="px-3 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider" style={{ width: '175px' }}>
                           WO Created
                         </th>
                       )}

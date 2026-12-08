@@ -381,18 +381,18 @@ export default observer(function AddItemProcessStepsPage() {
             <div className="overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
               <div className="w-full overflow-x-auto">
                 <table className="w-full border-collapse">
-                  <thead className="bg-gray-50 dark:bg-gray-800/70 sticky top-0 z-10">
+                  <thead className="bg-blue-800 dark:bg-blue-700 sticky top-0 z-10">
                     <tr>
-                      <th className="w-32 px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
+                      <th className="w-32 px-4 py-3 text-left font-medium text-white text-[11px] uppercase tracking-wider border-b border-blue-900">
                         Item Code
                       </th>
-                      <th className="px-4 py-3 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
+                      <th className="px-4 py-3 text-left font-medium text-white text-[11px] uppercase tracking-wider border-b border-blue-900">
                         Process Steps
                       </th>
-                      <th className="w-28 px-4 py-3 text-center font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
+                      <th className="w-28 px-4 py-3 text-center font-medium text-white text-[11px] uppercase tracking-wider border-b border-blue-900">
                         Total Steps
                       </th>
-                      <th className="w-28 px-4 py-3 text-center font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider border-b border-gray-200 dark:border-gray-700">
+                      <th className="w-28 px-4 py-3 text-center font-medium text-white text-[11px] uppercase tracking-wider border-b border-blue-900">
                         Actions
                       </th>
                     </tr>

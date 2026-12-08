@@ -1126,17 +1126,17 @@ export default observer(function WorkOrderPage() {
                 {tableColumns.map((column) => (
                   <div
                     key={column.key}
-                    className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider sticky top-0 border-r border-gray-200 dark:border-gray-700"
+                    className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider sticky top-0 border-r border-blue-900 dark:border-blue-800"
                   >
                     {column.label}
                   </div>
                 ))}
 
-                <div className="bg-gray-50 dark:bg-gray-800 px-1.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider sticky top-0 border-r border-gray-200 dark:border-gray-700">
+                <div className="bg-blue-800 dark:bg-blue-700 px-1.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider sticky top-0 border-r border-blue-900 dark:border-blue-800">
                   Version
                 </div>
                 {/* Actions Header (combined Details + Timeline + Actions) */}
-                <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider sticky top-0 border-r border-gray-200 dark:border-gray-700">
+                <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-1.5 text-[11px] font-semibold text-white uppercase tracking-wider sticky top-0 border-r border-blue-900 dark:border-blue-800">
                   Actions
                 </div>
               </div>

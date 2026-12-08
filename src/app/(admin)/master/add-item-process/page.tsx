@@ -319,10 +319,10 @@ export default observer(function AddItemProcessPage() {
             <div className="overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
               <div className="w-full">
                 <table className="w-full table-fixed border-collapse">
-                  <thead className="block pr-2 bg-gray-50 dark:bg-gray-800/70">
-                    <tr className="table w-full table-fixed border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70">
+                  <thead className="block pr-2 bg-blue-800 dark:bg-blue-700">
+                    <tr className="table w-full table-fixed border-b border-blue-900 bg-blue-800 dark:bg-blue-700">
                       {columns.map((col, idx) => {
-                        const base = "px-2 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider sticky top-0 z-10";
+                        const base = "px-2 py-2 text-left font-medium text-white text-[11px] uppercase tracking-wider sticky top-0 z-10";
                         const widthClass = getColumnWidthClass(idx);
 
                         return (
