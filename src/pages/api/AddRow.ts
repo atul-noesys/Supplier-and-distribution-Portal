@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { INFOVEAVE_BASE_URL } from "@/lib/infoveave";
 import pkg from "../../../package.json";
 
 export const runtime = "edge";
@@ -10,7 +11,8 @@ export default async function handler(request: NextRequest) {
       const authHeader = request.headers.get("Authorization");
       const { tableNumber, tableName, ...rowData } = body;
 
-      const response = await fetch(`https://nooms.infoveave.app/api/v10/ngauge/forms/${tableNumber}/row`,
+      const response = await fetch(
+        `${INFOVEAVE_BASE_URL}/api/v10/ngauge/forms/${tableNumber}/row`,
         {
           method: "POST",
           headers: {

@@ -7,6 +7,10 @@ import axios, {
 type EventType = "LoggedOut";
 
 import pkg from "../../package.json";
+import { installDevCorsInterceptor } from "@/lib/infoveave/devCors";
+
+// IgnisPlan pattern: localhost Infoveave calls need HMAC CORS headers
+installDevCorsInterceptor(axios);
 
 const messageResolvers = new Map<
   EventType,

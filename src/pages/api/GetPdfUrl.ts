@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { INFOVEAVE_BASE_URL } from "@/lib/infoveave";
 import pkg from "../../../package.json";
 
 export const runtime = "edge";
@@ -12,7 +13,7 @@ export default async function handler(request: NextRequest) {
       const authHeader = request.headers.get("Authorization");
 
       const response = await fetch(
-        `https://nooms.infoveave.app/api/v10/Media/Download`,
+        `${INFOVEAVE_BASE_URL}/api/v10/Media/Download`,
         {
           method: "POST",
           body: JSON.stringify({ link: attachment }),

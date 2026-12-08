@@ -245,12 +245,13 @@ export default observer(function WorkOrderPage() {
     queryKey: ["poItemsForKanban", authToken],
     queryFn: async () => {
       try {
-        const response = await axios.post("/api/GetPOItems", {}, {
-          headers: {
-            Authorization: `Bearer ${authToken}`,
-          },
+        const rows = await nguageStore.GetPaginationData({
+          table: "purchase_order_items",
+          skip: 0,
+          take: 200,
+          NGaugeId: "67",
         });
-        return response.data?.data || [];
+        return (rows as unknown as Record<string, unknown>[]) || [];
       } catch (error) {
         console.error("Error fetching PO items:", error);
         return [];

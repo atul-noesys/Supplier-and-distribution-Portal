@@ -2,6 +2,7 @@ import { axios, AxiosResponse, authConfig } from "./axios";
 import { makeAutoObservable } from "mobx";
 import Uppy from "@uppy/core";
 import Tus from "@uppy/tus";
+import { INFOVEAVE_BASE_URL, INFOVEAVE_TENANT } from "@/lib/infoveave";
 import pkg from "../../package.json";
 
 interface InfoboardFromAPI {
@@ -53,23 +54,48 @@ export class NguageStore {
     sort?: { [keyValue: string]: string } | undefined;
   }): Promise<PaginationData | null> {
     try {
-      let token = null;
-      if (typeof window !== "undefined") {
-        token = localStorage.getItem("access_token");
+      const token =
+        typeof window !== "undefined"
+          ? localStorage.getItem("access_token")
+          : null;
+
+      if (!tableData.NGaugeId) {
+        return null;
       }
 
-      const response = await axios.post(
-        "/api/GetData",
-        tableData,
+      // IgnisPlan: POST {BASE}/api/v10/ngauge/forms/{formId}/get-data
+      const payload = {
+        table: tableData.table,
+        NGaugeId: tableData.NGaugeId,
+        skip: tableData.skip,
+        take: tableData.take,
+        ...(tableData.filters !== undefined
+          ? { filters: tableData.filters }
+          : {}),
+        ...(tableData.sort !== undefined ? { sort: tableData.sort } : {}),
+      };
+
+      const { data } = await axios.post(
+        `${INFOVEAVE_BASE_URL}/api/v10/ngauge/forms/${tableData.NGaugeId}/get-data`,
+        payload,
         {
           headers: {
             "Content-Type": "application/json",
-            ...(token && { Authorization: `Bearer ${token}` }),
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
+          withCredentials: true,
         },
       );
-      return response.data.data;
-    } catch {
+
+      // IgnisPlan: response.data is the row array (or nested under .data)
+      const rows = Array.isArray(data?.data)
+        ? data.data
+        : Array.isArray(data)
+          ? data
+          : null;
+      return (rows as unknown as PaginationData) ?? null;
+    } catch (error) {
+      console.error("GetPaginationData error:", error);
       return null;
     }
   }
@@ -159,11 +185,15 @@ export class NguageStore {
         formData.append("files", file);
       });
       formData.append("UseFor", "NGaugeForm");
-      const { data }: AxiosResponse<string[]> = await axios.post("https://nooms.infoveave.app/api/v10/Media/multiple", formData, {
-        headers: {
-          ...(token && { Authorization: `Bearer ${token}` }),
+      const { data }: AxiosResponse<string[]> = await axios.post(
+        `${INFOVEAVE_BASE_URL}/api/v10/Media/multiple`,
+        formData,
+        {
+          headers: {
+            ...(token && { Authorization: `Bearer ${token}` }),
+          },
         },
-      },);
+      );
       return data;
     } catch (e) {
       return [];
@@ -183,10 +213,10 @@ export class NguageStore {
           Length: file.size,
           Name: fileName,
           FileName: fileName,
-          tenant: "nooms",
+          tenant: INFOVEAVE_TENANT,
         },
       }).use(Tus, {
-        endpoint: "https://nooms.infoveave.app/ngaugeFileUpload/",
+        endpoint: `${INFOVEAVE_BASE_URL}/ngaugeFileUpload/`,
         chunkSize: 1024 * 1024 * 5,
         removeFingerprintOnSuccess: true,
       });
@@ -247,16 +277,20 @@ export class NguageStore {
       const CLIENT_ID = "nooms|register";
       const CLIENT_SECRET = "71950db9-49d0-4484-824a-d5f590d4cf5a";
 
+      const tokenBody = new URLSearchParams({
+        grant_type: "client_credentials",
+        client_id: CLIENT_ID,
+        client_secret: CLIENT_SECRET,
+      }).toString();
+
       const tokenResponse = await axios.post(
-        "https://nooms.infoveave.app/connect/token",
-        {
-          grant_type: "client_credentials",
-          client_id: CLIENT_ID,
-          client_secret: CLIENT_SECRET,
-        },
+        `${INFOVEAVE_BASE_URL}/connect/token`,
+        tokenBody,
         {
           headers: {
             "Content-Type": "application/x-www-form-urlencoded",
+            "x-web-app": "Infoveave",
+            "x-web-app-version": pkg.version,
           },
         },
       );
@@ -268,7 +302,7 @@ export class NguageStore {
 
       // Step 2: Call the actual API with the obtained token
       const { data }: AxiosResponse<string> = await axios.post(
-        `https://nooms.infoveave.app/api/v10/ngauge/forms/64/row`,
+        `${INFOVEAVE_BASE_URL}/api/v10/ngauge/forms/64/row`,
         {
           tableName: "supplier_registration",
           rowData,
@@ -349,31 +383,43 @@ export class NguageStore {
 
   async GetCurrentUser(): Promise<CurrentUser | null> {
     try {
-      let token = null;
-      if (typeof window !== "undefined") {
-        token = localStorage.getItem("access_token");
+      const token =
+        typeof window !== "undefined"
+          ? localStorage.getItem("access_token")
+          : null;
+
+      if (!token) {
+        return null;
       }
 
-      const response = await axios.get(
-        "/api/GetCurrentUser",
+      // IgnisPlan: GET {BASE}/api/v10/administration/users/current-user
+      const { data } = await axios.get(
+        `${INFOVEAVE_BASE_URL}/api/v10/administration/users/current-user`,
         {
           headers: {
-            ...(token && { Authorization: `Bearer ${token}` }),
+            Authorization: `Bearer ${token}`,
           },
+          withCredentials: true,
         },
       );
 
+      const roleId =
+        typeof data?.roleId === "number"
+          ? data.roleId
+          : typeof data?.role?.id === "number"
+            ? data.role.id
+            : Number(data?.roleId) || 0;
+
       const userData: CurrentUser = {
-        firstName: response.data.data.firstName,
-        email: response.data.data.email,
-        lastName: response.data.data.lastName,
-        userName: response.data.data.userName,
-        roleId: response.data.data.roleId,
+        firstName: data?.firstName ?? "",
+        email: data?.email ?? "",
+        lastName: data?.lastName ?? "",
+        userName: data?.userName ?? "",
+        roleId,
       };
 
       this.currentUser = userData;
 
-      // Store user data in localStorage for persistence across page refreshes
       if (typeof window !== "undefined") {
         localStorage.setItem("current_user", JSON.stringify(userData));
       }
@@ -421,8 +467,10 @@ export class NguageStore {
       if (typeof window !== "undefined") {
         token = localStorage.getItem("access_token");
       }
+      // Current Infoveave path (IgnisGTM): GET {BASE}/api/v10/insights/infoboards
+      // Legacy `/api/v10/Infoboards` returns 404 on nooms.
       const result: AxiosResponse<InfoboardFromAPI[]> = await axios.get(
-        `https://nooms.infoveave.app/api/v10/Infoboards`,
+        `${INFOVEAVE_BASE_URL}/api/v10/insights/infoboards`,
         {
           headers: {
             ...(token && { Authorization: `Bearer ${token}` }),

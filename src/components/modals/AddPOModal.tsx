@@ -150,25 +150,15 @@ function AddPOModalContent({ isOpen, onClose, onSuccess, initialData }: AddPOMod
       if (isEditMode && initialData?.po_number) {
         setIsLoadingItems(true);
         try {
-          const authToken = localStorage.getItem("access_token");
-          const response = await axios.post(
-            "/api/GetPOItems",
-            {
-              table: "PurchaseOrder",
-              skip: 0,
-              take: null,
-              NGaugeId: undefined,
-            },
-            {
-              headers: {
-                "Content-Type": "application/json",
-                ...(authToken && { Authorization: `Bearer ${authToken}` }),
-              },
-            }
-          );
+          const rows = await nguageStore.GetPaginationData({
+            table: "purchase_order_items",
+            skip: 0,
+            take: 500,
+            NGaugeId: "67",
+          });
 
           // Filter items for this specific PO
-          const poItems = (response.data.data || [])
+          const poItems = ((rows as unknown as any[]) || [])
             .filter((item: any) => item.po_number === initialData.po_number)
             .map((item: any) => {
               const totalKey = Object.keys(item).find(

@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { INFOVEAVE_BASE_URL } from "@/lib/infoveave";
 import pkg from "../../../package.json";
 
 export const runtime = "edge";
@@ -24,7 +25,7 @@ export default async function handler(request: NextRequest) {
       const fileBuffer = await file.arrayBuffer();
 
       const response = await fetch(
-        "https://docms.infoveave.app/ngaugeFileUpload/",
+        `${INFOVEAVE_BASE_URL}/ngaugeFileUpload/`,
         {
           method: "POST",
           headers: {

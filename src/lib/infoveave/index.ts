@@ -10,3 +10,7 @@ export {
   type LoginCredentials,
   type TokenResponse,
 } from "./auth";
+export {
+  getDevCorsHeaders,
+  installDevCorsInterceptor,
+} from "./devCors";

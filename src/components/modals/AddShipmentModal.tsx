@@ -226,24 +226,13 @@ function AddShipmentModalContent({
     queryKey: ["poItems", isOpen],
     queryFn: async (): Promise<RowData[]> => {
       try {
-        const authToken = localStorage.getItem("access_token");
-        const response = await axios.post(
-          "/api/GetPOItems",
-          {
-            table: "PurchaseOrder",
-            skip: 0,
-            take: 500,
-            NGaugeId: undefined,
-          },
-          {
-            headers: {
-              "Content-Type": "application/json",
-              ...(authToken && { Authorization: `Bearer ${authToken}` }),
-            },
-          }
-        );
-
-        const items = response.data.data || [];
+        const rows = await nguageStore.GetPaginationData({
+          table: "purchase_order_items",
+          skip: 0,
+          take: 500,
+          NGaugeId: "67",
+        });
+        const items = (rows as unknown as RowData[]) || [];
         console.log("PO Items fetched:", items);
         return Array.isArray(items) ? items : [];
       } catch (error) {

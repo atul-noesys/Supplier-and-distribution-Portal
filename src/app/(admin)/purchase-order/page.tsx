@@ -208,22 +208,13 @@ export default observer(function PurchaseOrderPage() {
   const { data: poItems = [] } = useQuery({
     queryKey: ["poItems", authToken],
     queryFn: async (): Promise<PurchaseOrderItem[]> => {
-      const response = await axios.post(
-        "/api/GetPOItems",
-        {
-          "table": "purchase_order_items",
-          "skip": 0,
-          "take": 200,
-          "NGaugeId": "67"
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            ...(authToken && { Authorization: `Bearer ${authToken}` }),
-          },
-        },
-      );
-      return (response.data.data || []).map((item: Record<string, unknown>) => {
+      const rows = await nguageStore.GetPaginationData({
+        table: "purchase_order_items",
+        skip: 0,
+        take: 200,
+        NGaugeId: "67",
+      });
+      return ((rows as unknown as Record<string, unknown>[]) || []).map((item: Record<string, unknown>) => {
         // Find the calculated total field from the API response
         const totalKey = Object.keys(item).find(
           (key) => key.includes("@unit_price * @quantity") || key.includes("expression")
