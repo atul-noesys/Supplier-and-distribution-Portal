@@ -287,13 +287,13 @@ export default observer(function AddItemProcessPage() {
 
   return (
     <div>
-      <div className="rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3 overflow-hidden">
+      <div className="rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900 overflow-hidden">
         <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-3 py-3">
           <div className="flex justify-between items-center gap-4">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Item Process List</h2>
+            <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">Item Process List</h2>
             <button
               onClick={openAddItemModal}
-              className="px-4 py-2 bg-blue-800 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors"
+              className="h-8 px-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-md transition-colors"
             >
               Add Item Process
             </button>
@@ -316,13 +316,13 @@ export default observer(function AddItemProcessPage() {
               <p className="text-gray-600 dark:text-gray-400">No item process records found</p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3">
+            <div className="overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
               <div className="w-full">
                 <table className="w-full table-fixed border-collapse">
-                  <thead className="block pr-4 bg-blue-800 dark:bg-blue-700">
-                    <tr className="table w-full table-fixed border-b border-blue-900 bg-blue-800 dark:bg-blue-700">
+                  <thead className="block pr-2 bg-gray-50 dark:bg-gray-800/70">
+                    <tr className="table w-full table-fixed border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70">
                       {columns.map((col, idx) => {
-                        const base = "px-2 py-2 text-left font-medium text-white text-xs uppercase tracking-wide sticky top-0 z-10";
+                        const base = "px-2 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider sticky top-0 z-10";
                         const widthClass = getColumnWidthClass(idx);
 
                         return (
@@ -397,8 +397,8 @@ export default observer(function AddItemProcessPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl w-1/2 max-h-5/6 flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-5 py-3 bg-gray-50 dark:bg-white/5">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-3 py-2 bg-gray-50 dark:bg-white/5">
+              <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                 Add Item Process
               </h2>
               <button
@@ -410,7 +410,7 @@ export default observer(function AddItemProcessPage() {
             </div>
 
             {/* Content */}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-4">
 
               <div className="grid grid-cols-2 gap-4">
                 {/* Item Process ID - Disabled */}
@@ -478,17 +478,17 @@ export default observer(function AddItemProcessPage() {
             </div>
 
             {/* Footer */}
-            <div className="border-t border-gray-200 dark:border-gray-700 px-5 py-3 bg-gray-50 dark:bg-white/5 flex justify-end gap-3">
+            <div className="border-t border-gray-200 dark:border-gray-700 px-3 py-2 bg-gray-50 dark:bg-white/5 flex justify-end gap-3">
               <button
                 onClick={closeAddItemModal}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-md focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSubmitAddItemProcess}
                 disabled={addItemModalLoading || isUploadingDocument}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-500 disabled:cursor-not-allowed disabled:opacity-60 text-white font-medium rounded-lg transition-colors flex items-center gap-2 justify-center"
+                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 disabled:bg-gray-500 disabled:cursor-not-allowed disabled:opacity-60 text-white font-medium rounded-lg transition-colors flex items-center gap-2 justify-center"
               >
                 {addItemModalLoading ? (
                   <>

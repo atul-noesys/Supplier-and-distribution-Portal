@@ -22,11 +22,11 @@ export default function KanbanColumn({ step, items = [], searchTerm = "", onEdit
   return (
     <div
       ref={setNodeRef}
-      className={`flex-1 min-w-52 ${colors.bg} rounded-lg border-2 ${colors.border} p-2 px-1.5 pr-0 min-h-135 flex flex-col`}
+      className={`flex-1 min-w-52 ${colors.bg} rounded-xl border ${colors.border} p-2 pr-0 min-h-135 flex flex-col`}
     >
       <div className="mb-0 pr-2">
         <div className="flex items-center justify-between">
-          <h2 className={`text-lg font-bold ${colors.text}`}>{step}</h2>
+          <h2 className={`text-sm font-semibold ${colors.text}`}>{step}</h2>
           <span className="inline-flex items-center justify-center w-6 h-6 text-xs font-bold text-white bg-gray-400 rounded-full dark:bg-gray-600">
             {items.length}
           </span>

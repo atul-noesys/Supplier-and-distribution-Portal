@@ -649,13 +649,13 @@ export default observer(function DeliveryPage() {
         });
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-3">
             <style>{tableStyles}</style>
-            <div className="rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3 overflow-hidden">
+            <div className="rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900 overflow-hidden">
                 {/* Header with Title and Search */}
-                <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-6 py-4">
+                <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-4 py-2.5">
                     <div className="flex justify-between items-center gap-4">
-                        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Delivery List</h2>
+                        <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">Delivery List</h2>
                         <div className="flex items-center gap-3 flex-1 max-w-115">
                             <div className="relative flex-1">
                                 <input
@@ -663,7 +663,7 @@ export default observer(function DeliveryPage() {
                                     placeholder="Search by Shipment ID/Carrier/Invoice ID/Item Code/Item"
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
-                                    className="w-full px-4 py-2.25 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none text-sm"
+                                    className="h-8 w-full px-3 pr-8 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 placeholder:text-gray-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 text-sm"
                                 />
                                 {searchTerm && (
                                     <button
@@ -680,7 +680,7 @@ export default observer(function DeliveryPage() {
                 </div>
 
                 {/* Content */}
-                <div className="px-6 py-4">
+                <div className="px-4 py-2.5">
                     {isLoading ? (
                         <div className="flex items-center justify-center py-8">
                             <div className="animate-spin">
@@ -700,22 +700,22 @@ export default observer(function DeliveryPage() {
                             </p>
                         </div>
                     ) : (
-                        <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3">
+                        <div className="overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
                             <div className="w-full">
                                 <table className="delivery-table w-full table-fixed">
                                     <thead>
-                                        <tr className="border-b border-blue-900 bg-blue-800 dark:bg-blue-700">
+                                        <tr className="border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70">
                                             {columns.map((col) => (
                                                 <th
                                                     key={col}
-                                                    className="px-2 py-2 text-left font-medium text-white text-xs uppercase tracking-wide"
+                                                    className="px-2 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider"
                                                 >
                                                     {col
                                                         .replace(/_/g, " ")
                                                         .replace(/\b\w/g, (l) => l.toUpperCase())}
                                                 </th>
                                             ))}
-                                            <th className="px-2 py-2 text-left font-medium text-white text-xs uppercase tracking-wide">
+                                            <th className="px-2 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
                                                 Actions
                                             </th>
                                         </tr>
@@ -801,7 +801,7 @@ export default observer(function DeliveryPage() {
                                                             {user?.roleId !== 10 && String(row.shipment_status || "").toLowerCase() !== "delivered" && (
                                                                 <button
                                                                     onClick={() => handleAcceptDelivery(String(row.ROWID || ""))}
-                                                                    className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded text-sm flex items-center gap-1 justify-center whitespace-nowrap"
+                                                                    className="px-3 py-1 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded text-sm flex items-center gap-1 justify-center whitespace-nowrap"
                                                                 >
                                                                     Accept
                                                                 </button>
@@ -837,8 +837,8 @@ export default observer(function DeliveryPage() {
                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
                     <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl w-2/3 max-h-5/6 flex flex-col overflow-hidden">
                         {/* Header */}
-                        <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-5 py-3 bg-gray-50 dark:bg-white/5">
-                            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                        <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-3 py-2 bg-gray-50 dark:bg-white/5">
+                            <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                                 Accept Delivery
                             </h2>
                             <button
@@ -850,7 +850,7 @@ export default observer(function DeliveryPage() {
                         </div>
 
                         {/* Content */}
-                        <div className="flex-1 overflow-y-auto p-6">
+                        <div className="flex-1 overflow-y-auto p-4">
                             {acceptModalError ? (
                                 <div className="flex items-center justify-center py-8">
                                     <p className="text-error-600 dark:text-error-400">
@@ -942,17 +942,17 @@ export default observer(function DeliveryPage() {
                         </div>
 
                         {/* Footer */}
-                        <div className="border-t border-gray-200 dark:border-gray-700 px-5 py-3 bg-gray-50 dark:bg-white/5 flex justify-end gap-3">
+                        <div className="border-t border-gray-200 dark:border-gray-700 px-3 py-2 bg-gray-50 dark:bg-white/5 flex justify-end gap-3">
                             <button
                                 onClick={closeAcceptModal}
-                                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+                                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-md focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
                             >
                                 Cancel
                             </button>
                             <button
                                 onClick={handleSubmitAcceptDelivery}
                                 disabled={acceptModalLoading || isUploadingDocument}
-                                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-medium rounded-lg transition-colors flex items-center gap-2 justify-center"
+                                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 disabled:bg-gray-400 text-white font-medium rounded-lg transition-colors flex items-center gap-2 justify-center"
                             >
                                 {acceptModalLoading ? (
                                     <>

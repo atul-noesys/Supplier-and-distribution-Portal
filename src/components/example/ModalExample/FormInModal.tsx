@@ -25,7 +25,7 @@ export default function FormInModal() {
         className="max-w-[584px] p-5 lg:p-10"
       >
         <form className="">
-          <h4 className="mb-6 text-lg font-medium text-gray-800 dark:text-white/90">
+          <h4 className="mb-3 text-lg font-medium text-gray-800 dark:text-white/90">
             Personal Information
           </h4>
 
@@ -56,7 +56,7 @@ export default function FormInModal() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end w-full gap-3 mt-6">
+          <div className="flex items-center justify-end w-full gap-3 mt-3">
             <Button size="sm" variant="outline" onClick={closeModal}>
               Close
             </Button>

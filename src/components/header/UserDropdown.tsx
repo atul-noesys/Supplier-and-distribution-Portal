@@ -35,9 +35,9 @@ const UserDropdown = () => {
     <div className="relative">
       <button
         onClick={toggleDropdown}
-        className="flex items-center text-gray-700 dark:text-gray-400 dropdown-toggle"
+        className="flex items-center gap-2 rounded-md px-1.5 py-1 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5 dropdown-toggle"
       >
-        <span className="mr-3 overflow-hidden rounded-full h-9 w-9">
+        <span className="overflow-hidden rounded-full h-7 w-7 ring-1 ring-gray-200 dark:ring-gray-700">
           <Image
             width={36}
             height={36}
@@ -46,7 +46,7 @@ const UserDropdown = () => {
           />
         </span>
 
-        <span className="block mr-1 font-medium text-theme-sm">{user?.userName || "User"}</span>
+        <span className="block font-medium text-[13px]">{user?.userName || "User"}</span>
 
         <svg
           className={`stroke-gray-500 dark:stroke-gray-400 transition-transform duration-200 ${isOpen ? "rotate-180" : ""
@@ -70,7 +70,7 @@ const UserDropdown = () => {
       <Dropdown
         isOpen={isOpen}
         onClose={closeDropdown}
-        className="absolute right-0 mt-2 flex w-65 flex-col rounded-lg border border-gray-200 bg-white p-3 shadow-theme-lg dark:border-gray-800 dark:bg-gray-dark"
+        className="absolute right-0 mt-1.5 flex w-56 flex-col rounded-lg border border-gray-200 bg-white p-2 shadow-lg dark:border-gray-800 dark:bg-gray-900"
       >
         <div>
           <span className="mt-0.5 block text-theme-xs text-gray-500 dark:text-gray-400">

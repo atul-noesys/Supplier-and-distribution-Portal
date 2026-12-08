@@ -1048,7 +1048,7 @@ export default observer(function WorkOrderPage() {
   if (error) {
     return (
       <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
-        <div className="px-4 py-6 md:px-6 xl:px-7.5">
+        <div className="px-4 py-4">
           <h4 className="text-xl font-semibold text-black dark:text-white">
             Error Loading Work Orders
           </h4>
@@ -1060,11 +1060,11 @@ export default observer(function WorkOrderPage() {
 
   return (
     <Fragment>
-      <div className="rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3 overflow-hidden">
+      <div className="rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900 overflow-hidden">
         {/* Header with Title and Search */}
-        <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-5 py-3">
+        <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-3 py-2">
           <div className="flex justify-between items-center gap-4">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white whitespace-nowrap">Work Orders</h2>
+            <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white whitespace-nowrap">Work Orders</h2>
             <div className="flex items-center gap-3">
               <div className="relative">
                 <input
@@ -1072,7 +1072,7 @@ export default observer(function WorkOrderPage() {
                   placeholder="Search by PO number/Item code/Item name/Supplier"
                   value={searchTerm}
                   onChange={(e) => handleSearchChange(e.target.value)}
-                  className="w-96 px-4 py-2.25 pr-8 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none text-sm"
+                  className="h-8 w-80 px-3 pr-8 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 placeholder:text-gray-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 text-sm"
                 />
                 {searchTerm && (
                   <button
@@ -1126,17 +1126,17 @@ export default observer(function WorkOrderPage() {
                 {tableColumns.map((column) => (
                   <div
                     key={column.key}
-                    className="bg-blue-800 dark:bg-blue-700 px-2.5 py-2.5 text-xs font-bold text-white uppercase tracking-wider sticky top-0 border-r border-blue-800 dark:border-blue-800"
+                    className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider sticky top-0 border-r border-gray-200 dark:border-gray-700"
                   >
                     {column.label}
                   </div>
                 ))}
 
-                <div className="bg-blue-800 dark:bg-blue-700 px-1.5 py-2.5 text-xs font-bold text-white uppercase tracking-wider sticky top-0 border-r border-blue-800 dark:border-blue-800">
+                <div className="bg-gray-50 dark:bg-gray-800 px-1.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider sticky top-0 border-r border-gray-200 dark:border-gray-700">
                   Version
                 </div>
                 {/* Actions Header (combined Details + Timeline + Actions) */}
-                <div className="bg-blue-800 dark:bg-blue-700 px-2.5 py-2.5 text-xs font-bold text-white uppercase tracking-wider sticky top-0 border-r border-blue-800 dark:border-blue-800">
+                <div className="bg-gray-50 dark:bg-gray-800 px-2.5 py-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider sticky top-0 border-r border-gray-200 dark:border-gray-700">
                   Actions
                 </div>
               </div>
@@ -1218,7 +1218,7 @@ export default observer(function WorkOrderPage() {
                         return (
                           <div
                             key={column.key}
-                            className="px-2.5 py-2.5 bg-white dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-200 dark:border-gray-600 border-r"
+                            className="px-2.5 py-2.5 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors border-b border-gray-200 dark:border-gray-600 border-r"
                           >
                             <p className="text-sm text-gray-700 dark:text-gray-300">
                               {cellContent}
@@ -1226,7 +1226,7 @@ export default observer(function WorkOrderPage() {
                           </div>
                         );
                       })}
-                      <div className="px-2.5 py-2.5 bg-white dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-200 dark:border-gray-600 border-r">
+                      <div className="px-2.5 py-2.5 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors border-b border-gray-200 dark:border-gray-600 border-r">
                         <span
                           className="flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide"
                           style={{
@@ -1240,7 +1240,7 @@ export default observer(function WorkOrderPage() {
                         </span>
                       </div>
                       {/* Combined Actions Cell: Details, Timeline, Edit */}
-                      <div className="px-2.5 py-2 bg-white dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-gray-700/50 transition-colors border-b border-gray-200 dark:border-gray-600 border-r">
+                      <div className="px-2.5 py-2 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-white/5 transition-colors border-b border-gray-200 dark:border-gray-600 border-r">
                         <div className="flex items-center justify-start gap-1">
                           <button
                             onClick={() => handleViewDetails(item)}
@@ -1302,8 +1302,8 @@ export default observer(function WorkOrderPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl w-4/5 max-h-[90vh] flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-6 py-4 bg-white dark:bg-gray-900">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-4 py-2.5 bg-white dark:bg-gray-900">
+              <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                 Work Order Details
               </h2>
               <button
@@ -1315,8 +1315,8 @@ export default observer(function WorkOrderPage() {
             </div>
 
             {/* Modal Content */}
-            <div className="flex-1 overflow-y-auto p-6">
-              <div className="grid grid-cols-3 gap-6">
+            <div className="flex-1 overflow-y-auto p-4">
+              <div className="grid grid-cols-3 gap-3">
                 {/* Display all fields from COLUMN_ORDER */}
                 {COLUMN_ORDER.map((key) => {
                   const value = selectedWorkOrder[key];
@@ -1385,7 +1385,7 @@ export default observer(function WorkOrderPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-end gap-4 border-t border-gray-200 dark:border-gray-700 px-6 py-4 bg-white dark:bg-gray-900">
+            <div className="flex items-center justify-end gap-4 border-t border-gray-200 dark:border-gray-700 px-4 py-2.5 bg-white dark:bg-gray-900">
               <button
                 onClick={handleCloseDetailModal}
                 className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
@@ -1402,8 +1402,8 @@ export default observer(function WorkOrderPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl w-4/5 max-h-[90vh] flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-6 py-4 bg-white dark:bg-gray-900">
-              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-4 py-2.5 bg-white dark:bg-gray-900">
+              <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                 Edit Work Order
               </h2>
               <button
@@ -1415,8 +1415,8 @@ export default observer(function WorkOrderPage() {
             </div>
 
             {/* Modal Content */}
-            <div className="flex-1 overflow-y-auto p-6">
-              <div className="grid grid-cols-3 gap-6">
+            <div className="flex-1 overflow-y-auto p-4">
+              <div className="grid grid-cols-3 gap-3">
                 {/* Work Order ID - Disabled */}
                 <div>
                   <TextInput
@@ -1576,7 +1576,7 @@ export default observer(function WorkOrderPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-end gap-4 border-t border-gray-200 dark:border-gray-700 px-6 py-4 bg-white dark:bg-gray-900">
+            <div className="flex items-center justify-end gap-4 border-t border-gray-200 dark:border-gray-700 px-4 py-2.5 bg-white dark:bg-gray-900">
               <button
                 onClick={handleCloseModal}
                 disabled={isSavingWorkOrder}
@@ -1587,7 +1587,7 @@ export default observer(function WorkOrderPage() {
               <button
                 onClick={handleEditWorkOrder}
                 disabled={isSavingWorkOrder || isUploadingDocument}
-                className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 disabled:bg-gray-500 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
+                className="h-8 px-3 bg-brand-600 text-white rounded-md hover:bg-brand-700 disabled:bg-gray-500 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
               >
                 {isSavingWorkOrder ? (
                   <>
@@ -1606,19 +1606,18 @@ export default observer(function WorkOrderPage() {
       {/* Timeline Modal */}
       {isTimelineModalOpen && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-900 rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-gray-100 dark:border-gray-800">
-            {/* Modal Header with Gradient */}
-            <div className="relative px-4 py-2 border-b border-gray-300">
+          <div className="bg-white dark:bg-gray-900 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border border-gray-200 dark:border-gray-800">
+            <div className="relative px-4 py-3 border-b border-gray-200 dark:border-gray-800">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-800/20 backdrop-blur-sm">
-                    <MdDateRange className="w-6 h-6 text-blue-800" />
+                <div className="flex items-center gap-2.5">
+                  <div className="flex items-center justify-center w-8 h-8 rounded-md bg-brand-50 dark:bg-brand-500/15">
+                    <MdDateRange className="w-4 h-4 text-brand-600 dark:text-brand-300" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-gray-800">
+                    <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                       Step History Timeline
                     </h2>
-                    <p className="text-xs text-blue-800">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
                       Work Order: {timelineHeader}
                     </p>
                   </div>
@@ -1634,7 +1633,7 @@ export default observer(function WorkOrderPage() {
             </div>
 
             {/* Modal Content */}
-            <div className="flex-1 overflow-y-auto p-6 bg-gray-50 dark:bg-gray-800/50">
+            <div className="flex-1 overflow-y-auto p-4 bg-gray-50 dark:bg-gray-800/50">
               {timelineData.length > 0 ? (
                 <TimelineLayout
                   items={timelineData}

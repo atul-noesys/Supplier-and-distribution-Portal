@@ -141,7 +141,7 @@ export function EditShipmentItemModal({
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div className="bg-white dark:bg-gray-900 rounded-lg shadow-2xl w-4/5">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-4 py-2.5">
           <div>
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
               Edit Item Details : {item.item_code}
@@ -156,7 +156,7 @@ export function EditShipmentItemModal({
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+        <div className="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
           {/* Read-Only Section */}
           <div>
             <div className="grid grid-cols-3 gap-4">
@@ -277,7 +277,7 @@ export function EditShipmentItemModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 border-t border-gray-200 dark:border-gray-700 px-6 py-4 bg-gray-50 dark:bg-gray-800 rounded-b-lg">
+        <div className="flex items-center justify-end gap-3 border-t border-gray-200 dark:border-gray-700 px-4 py-2.5 bg-gray-50 dark:bg-gray-800 rounded-b-lg">
           <button
             type="button"
             onClick={handleClose}
@@ -289,7 +289,7 @@ export function EditShipmentItemModal({
             type="button"
             onClick={handleSave}
             disabled={isUploadingDocument}
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed transition-colors font-medium"
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-blue-400 disabled:cursor-not-allowed transition-colors font-medium"
           >
             Save Changes
           </button>

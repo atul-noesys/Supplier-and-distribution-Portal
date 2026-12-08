@@ -354,8 +354,8 @@ function AddShipmentItemsModalContent({
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
             <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl w-4/5 max-h-[90vh] flex flex-col overflow-hidden">
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-6 py-4 bg-white dark:bg-gray-900">
-                    <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+                <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-4 py-2.5 bg-white dark:bg-gray-900">
+                    <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                         {shipmentStore.editingItemIndex !== null ? 'Edit Shipment Item' : 'Add New Shipment Item'}
                     </h2>
                     <button
@@ -367,11 +367,11 @@ function AddShipmentItemsModalContent({
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 overflow-y-auto p-6">
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="flex-1 overflow-y-auto p-4">
+                    <form onSubmit={handleSubmit} className="space-y-3">
                         {/* Item Details Section */}
                         <div>
-                            <div className="grid grid-cols-3 gap-6">
+                            <div className="grid grid-cols-3 gap-3">
                                 {/* Work Order ID */}
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
@@ -525,7 +525,7 @@ function AddShipmentItemsModalContent({
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-end gap-4 border-t border-gray-200 dark:border-gray-700 px-6 py-4 bg-white dark:bg-gray-900">
+                <div className="flex items-center justify-end gap-4 border-t border-gray-200 dark:border-gray-700 px-4 py-2.5 bg-white dark:bg-gray-900">
                     <button
                         onClick={handleClose}
                         className="px-4 py-2.5 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"

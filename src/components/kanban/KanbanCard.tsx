@@ -62,7 +62,7 @@ export default function KanbanCard({ item, searchTerm = "", onEditClick }: Kanba
       style={style}
       {...attributes}
       {...listeners}
-      className={`rounded-lg border p-3 cursor-move hover:shadow-md transition-all bg-white dark:bg-gray-800 ${isCardCompleted
+      className={`rounded-lg border p-2.5 cursor-move hover:border-gray-300 hover:shadow-sm transition-all bg-white dark:bg-gray-800 ${isCardCompleted
           ? "border-green-400 dark:border-green-700"
           : "border-gray-200 dark:border-gray-700"
         }`}
@@ -95,24 +95,10 @@ export default function KanbanCard({ item, searchTerm = "", onEditClick }: Kanba
 
       {/* Item Code */}
       <div className="flex justify-between">
-        <p className="text-xs text-gray-50 dark:text-gray-400 mb-2 font-mono bg-blue-700 dark:bg-gray-700 px-2 py-0.75 rounded inline-block">
+        <p className="text-[11px] text-gray-600 dark:text-gray-300 mb-2 font-mono bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded-md inline-block">
           {searchTerm ? highlightText(item.item_code, searchTerm) : item.item_code}
         </p>
-        <span 
-          className="flex items-center mb-2 px-1.5 rounded-lg text-xs font-bold tracking-wide"
-          style={{
-            background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 25%, #ffc700 50%, #ffb700 75%, #ffa500 100%)',
-            color: '#5a3a14',
-            textShadow: '0 1px 2px rgba(255,255,255,0.6)',
-            // boxShadow: `
-            //   inset 0 1px 0 rgba(255,255,255,0.8),
-            //   inset 0 -2px 0 rgba(0,0,0,0.1),
-            //   0 4px 12px rgba(255,168,0,0.3),
-            //   0 2px 4px rgba(0,0,0,0.15)
-            // `,
-            border: '1px solid rgba(255,200,0,0.6)'
-          }}
-        >
+        <span className="mb-2 inline-flex items-center rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold tracking-wide text-amber-800 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
           PV{item.version}
         </span>
       </div>

@@ -40,15 +40,15 @@ export default function Tabs({
 
   return (
     <div>
-      <div className={`flex mt-6 ${className}`}>
+      <div className={`inline-flex items-center gap-1 rounded-lg bg-gray-100 p-1 dark:bg-white/5 ${className}`}>
         {items.map((t, i) => (
           <button
             key={t.id}
             onClick={() => handleClick(i)}
-            className={`px-4 py-2 rounded-t-md font-medium border-b-2 transition-colors duration-150 ${
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-150 ${
               i === index
-                ? "border-blue-600 text-blue-800 bg-blue-100 dark:bg-gray-800"
-                : "border-transparent text-gray-500 bg-gray-100 dark:bg-gray-900 hover:text-blue-600"
+                ? "bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-white"
+                : "text-gray-500 hover:text-gray-800 dark:hover:text-gray-200"
             } ${tabClassName}`}
           >
             {t.label}

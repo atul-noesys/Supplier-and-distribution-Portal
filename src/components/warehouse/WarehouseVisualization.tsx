@@ -1740,7 +1740,7 @@ export const WarehouseVisualization: React.FC<WarehouseVisualizationProps> = ({
             <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
               <div className="bg-white dark:bg-gray-900 rounded-lg shadow-2xl w-4/5 h-[90vh] flex flex-col overflow-hidden">
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-5 py-3">
+                <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-3 py-2">
                   <div>
                     <h2 className="text-xl font-semibold text-gray-800 dark:text-white">
                       Add to Warehouse
@@ -1759,9 +1759,9 @@ export const WarehouseVisualization: React.FC<WarehouseVisualizationProps> = ({
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 overflow-y-auto px-5 py-3 space-y-4">
+                <div className="flex-1 overflow-y-auto px-3 py-2 space-y-4">
                   <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                    <h3 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                       List of Finished Goods Work Orders
                     </h3>
                   </div>
@@ -2048,7 +2048,7 @@ export const WarehouseVisualization: React.FC<WarehouseVisualizationProps> = ({
           {/* Fixed Header */}
           <div className="overflow-hidden">
             <table className="w-full border-collapse text-sm">
-              <thead className="border-b border-blue-900 bg-blue-800 dark:bg-blue-700 text-white">
+              <thead className="border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70 text-gray-500 dark:text-gray-400">
                 <tr>
                   <th className="px-4 py-2 text-left font-semibold w-[10%]">Item Code</th>
                   <th className="px-4 py-2 text-left font-semibold w-[50%]">Item Description</th>

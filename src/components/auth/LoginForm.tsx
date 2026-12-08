@@ -157,7 +157,7 @@ export default function LogInForm() {
     }
   };
   return (
-    <div className="flex flex-col flex-1 lg:w-1/2 w-full">
+    <div className="flex flex-col flex-1 w-full items-center justify-center px-5 py-8">
       {/* <div className="w-full max-w-md sm:pt-10 mx-auto mb-5">
         <Link
           href="/"
@@ -167,19 +167,19 @@ export default function LogInForm() {
           Back to dashboard
         </Link>
       </div> */}
-      <div className="flex flex-col justify-center flex-1 w-full max-w-md mx-auto">
+      <div className="w-full max-w-[400px] rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-800 dark:bg-gray-900">
         <div>
-          <div className="mb-5 sm:mb-8">
-            <h1 className="mb-2 font-semibold text-gray-800 text-title-sm dark:text-white/90 sm:text-title-md">
+          <div className="mb-5">
+            <h1 className="mb-1 text-xl font-semibold tracking-tight text-gray-900 dark:text-white">
               Login
             </h1>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Enter your email and password to sign in!
+              Enter your email and password to sign in.
             </p>
           </div>
           <div>
             <form onSubmit={handleSubmit}>
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {error && (
                   <div className="p-3 bg-error-500/10 border border-error-500 rounded-lg">
                     <p className="text-sm text-error-500">{error}</p>
@@ -244,7 +244,7 @@ export default function LogInForm() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="flex items-center justify-center w-full px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex items-center justify-center w-full h-9 px-3 text-sm font-medium text-white transition rounded-md bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {loading ? (
                       <>

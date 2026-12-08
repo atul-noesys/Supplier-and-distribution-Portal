@@ -18,7 +18,7 @@ export default function Modals() {
   return (
     <div>
       <PageBreadcrumb pageTitle="Modals" />
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2 xl:gap-6">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2 xl:gap-3">
         <DefaultModal />
         <VerticallyCenteredModal />
         <FormInModal />

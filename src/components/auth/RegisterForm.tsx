@@ -235,10 +235,10 @@ export default observer(function RegisterForm() {
     return (
       <div className="flex flex-col flex-1 lg:w-1/2 w-full overflow-y-auto no-scrollbar relative">
 
-        <div className="flex flex-col justify-center flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col justify-center flex-1 w-full max-w-4xl mx-auto px-4 sm:px-4 lg:px-8 relative z-10">
           <div className="text-center">
             {/* Success Icon */}
-            <div className="flex justify-center mb-6">
+            <div className="flex justify-center mb-3">
               <div className="flex items-center justify-center w-16 h-16 rounded-full bg-green-100 dark:bg-green-900">
                 <svg className="w-8 h-8 text-green-600 dark:text-green-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -255,7 +255,7 @@ export default observer(function RegisterForm() {
             </p>
 
             {/* Details Box */}
-            <div className="p-6 mb-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800">
+            <div className="p-4 mb-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800">
               <p className="text-center text-gray-700 dark:text-gray-300 text-base font-medium">
                 Your credentials are sent on the registered email address with password
               </p>
@@ -265,13 +265,13 @@ export default observer(function RegisterForm() {
             <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
               <button
                 onClick={resetForm}
-                className="px-6 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
+                className="px-4 py-3 text-sm font-medium text-white transition rounded-lg bg-brand-500 shadow-theme-xs hover:bg-brand-600"
               >
                 Register Another Company
               </button>
               <Link
                 href="/login"
-                className="px-6 py-3 text-sm font-medium text-brand-600 dark:text-brand-400 transition rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-center"
+                className="px-4 py-3 text-sm font-medium text-brand-600 dark:text-brand-400 transition rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-center"
               >
                 Go to Login
               </Link>
@@ -318,7 +318,7 @@ export default observer(function RegisterForm() {
           </div>
           <div>
             <form onSubmit={handleSubmit}>
-              <div className="bg-white dark:bg-gray-800/50 rounded-2xl shadow-lg backdrop-blur-sm p-6 border border-gray-100 dark:border-gray-700">
+              <div className="bg-white dark:bg-gray-800/50 rounded-2xl shadow-lg backdrop-blur-sm p-4 border border-gray-100 dark:border-gray-700">
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                 {/* Company Identification Section */}
                 <div>

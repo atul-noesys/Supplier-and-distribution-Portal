@@ -754,7 +754,7 @@ function AddShipmentModalContent({
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div className="bg-white dark:bg-gray-900 rounded-lg shadow-2xl w-4/5 h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-5 py-3">
+        <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-3 py-2">
           <div>
             <h2 className="text-xl font-semibold text-gray-800">
               {shipmentStore.getCurrentShipment() ? "Edit Shipment" : "Add New Shipment"}
@@ -769,12 +769,12 @@ function AddShipmentModalContent({
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto px-5 py-3">
+        <div className="flex-1 overflow-y-auto px-3 py-2">
           {step === 1 ? (
             // Work Order Selection Step
             <div className="space-y-4">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+                <h3 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white mb-2">
                   Available Work Orders
                 </h3>
               </div>
@@ -1053,7 +1053,7 @@ function AddShipmentModalContent({
               {/* Shipment Items Section */}
               <div className="border-t border-gray-200 dark:border-gray-700 pt-4">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  <h3 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                     Shipment Items ({shipmentStore.shipmentItems.length})
                   </h3>
                   <button
@@ -1189,7 +1189,7 @@ function AddShipmentModalContent({
         />
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 border-t border-gray-200 dark:border-gray-700 px-5 py-3 bg-gray-50 dark:bg-gray-800">
+        <div className="flex items-center justify-end gap-3 border-t border-gray-200 dark:border-gray-700 px-3 py-2 bg-gray-50 dark:bg-gray-800">
           {!isEditMode && step === 1 && <button
             type="button"
             onClick={handleClose}
@@ -1202,7 +1202,7 @@ function AddShipmentModalContent({
               type="button"
               disabled={workOrderSelections.size === 0 || isLoadingWorkOrders}
               onClick={handleAddSelectedWorkOrders}
-              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium flex items-center gap-2"
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium flex items-center gap-2"
             >
               <MdAdd className="w-5 h-5" />
               Add Selected ({workOrderSelections.size})
@@ -1215,7 +1215,7 @@ function AddShipmentModalContent({
                   type="button"
                   disabled={isSaving || isUploadingDocument}
                   onClick={handleSaveShipment}
-                  className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium flex items-center gap-2"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium flex items-center gap-2"
                 >
                   {isSaving ? (
                     <>
@@ -1232,7 +1232,7 @@ function AddShipmentModalContent({
                   type="button"
                   disabled={isSaving || shipmentStore.shipmentItems.length === 0 || isUploadingDocument}
                   onClick={handleSaveShipment}
-                  className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium flex items-center gap-2"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-medium flex items-center gap-2"
                 >
                   {isSaving ? (
                     <>

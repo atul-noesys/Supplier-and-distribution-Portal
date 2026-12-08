@@ -30,7 +30,7 @@ function AdminLayoutContent({
     : "lg:ml-16";
 
   return (
-    <div className="min-h-screen xl:flex">
+    <div className="min-h-screen xl:flex bg-[#f3f5f8] dark:bg-gray-950">
       {/* Sidebar and Backdrop */}
       <AppSidebar />
       <Backdrop />
@@ -41,7 +41,7 @@ function AdminLayoutContent({
         {/* Header */}
         <AppHeader />
         {/* Page Content */}
-        <div className="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">{children}</div>
+        <div className="px-3 py-3 mx-auto max-w-(--breakpoint-2xl) md:px-4 md:py-3">{children}</div>
       </div>
     </div>
   );

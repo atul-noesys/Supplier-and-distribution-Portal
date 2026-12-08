@@ -396,12 +396,12 @@ export default observer(function ShipmentPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3 overflow-hidden">
+    <div className="space-y-3">
+      <div className="rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900 overflow-hidden">
         {/* Header with Title and Search */}
-        <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-6 py-4">
+        <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-4 py-2.5">
           <div className="flex justify-between items-center gap-4">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Shipment List</h2>
+            <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">Shipment List</h2>
             <div className="flex items-center gap-3 flex-1 max-w-[460px]">
               <div className="relative flex-1">
                 <input
@@ -409,7 +409,7 @@ export default observer(function ShipmentPage() {
                   placeholder="Search by Shipment ID/Carrier/Invoice ID/Item Code/Item"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2.25 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none text-sm"
+                  className="h-8 w-full px-3 pr-8 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 placeholder:text-gray-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 text-sm"
                 />
                 {searchTerm && (
                   <button
@@ -423,7 +423,7 @@ export default observer(function ShipmentPage() {
               </div>
               {user?.roleId === 10 && (<button
                 onClick={() => setIsAddShipmentModalOpen(true)}
-                className="px-4 py-2.25 bg-blue-800 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors whitespace-nowrap"
+                className="h-8 px-3 bg-brand-600 text-white text-sm font-medium rounded-md hover:bg-brand-700 transition-colors whitespace-nowrap"
               >
                 + ADD SHIPMENT
               </button>)}
@@ -432,7 +432,7 @@ export default observer(function ShipmentPage() {
         </div>
 
         {/* Content */}
-        <div className="px-6 py-4">
+        <div className="px-4 py-2.5">
           {isLoading ? (
             <div className="flex items-center justify-center py-8">
               <div className="animate-spin">
@@ -452,22 +452,22 @@ export default observer(function ShipmentPage() {
               </p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3">
+            <div className="overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
               <div className="max-w-full overflow-x-auto">
                 <table className="w-full">
                   <thead>
-                    <tr className="border-b border-blue-900 bg-blue-800 dark:bg-blue-700">
+                    <tr className="border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70">
                       {columns.map((col) => (
                         <th
                           key={col}
-                          className="px-5 py-1 text-left font-medium text-white text-xs uppercase tracking-wide"
+                          className="px-5 py-1 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider"
                         >
                           {col
                             .replace(/_/g, " ")
                             .replace(/\b\w/g, (l) => l.toUpperCase())}
                         </th>
                       ))}
-                      <th className="px-5 py-1 text-left font-medium text-white text-xs uppercase tracking-wide">
+                      <th className="px-5 py-1 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
                         Actions
                       </th>
                     </tr>
@@ -521,7 +521,7 @@ export default observer(function ShipmentPage() {
                                 return (
                                   <td
                                     key={col}
-                                    className="px-5 py-4 text-gray-600 dark:text-gray-400 text-sm"
+                                    className="px-3 py-2 text-gray-600 dark:text-gray-400 text-sm"
                                   >
                                     {value
                                       ? new Date(String(value)).toLocaleDateString()
@@ -553,13 +553,13 @@ export default observer(function ShipmentPage() {
                               return (
                                 <td
                                   key={col}
-                                  className="px-5 py-4 text-gray-600 dark:text-gray-400 text-sm"
+                                  className="px-3 py-2 text-gray-600 dark:text-gray-400 text-sm"
                                 >
                                   {searchTerm ? highlightText(String(value || "-"), searchTerm) : String(value || "-")}
                                 </td>
                               );
                             })}
-                            <td className="px-5 py-4 text-center">
+                            <td className="px-3 py-2 text-center">
                               {user?.roleId === 10 && String(row.shipment_status || "").toLowerCase() !== "in transit" && String(row.shipment_status || "").toLowerCase() !== "delivered" && (
                                 <button
                                   onClick={(e) => { e.stopPropagation(); handleEditShipment(row); }}
@@ -576,8 +576,8 @@ export default observer(function ShipmentPage() {
                           {isExpanded && hasItems && (
                             <>
                               {/* Items Header Row */}
-                              <tr className="border-b border-gray-100 dark:border-white/5 bg-blue-100 dark:bg-blue-900/40">
-                                <td colSpan={columns.length + 1} className="px-5 py-3">
+                              <tr className="border-b border-gray-100 dark:border-white/5 bg-gray-100/70 dark:bg-white/[0.04]">
+                                <td colSpan={columns.length + 1} className="px-3 py-2">
                                   <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(6, minmax(90px, 1fr)) 100px 50px" }}>
                                     {itemColumns.map((col) => (
                                       <div key={col} className="text-xs font-bold text-blue-900 dark:text-gray-300 uppercase tracking-wider">
@@ -601,8 +601,8 @@ export default observer(function ShipmentPage() {
                                 return (
                                   <React.Fragment key={itemIndex}>
                                     {/* Main Item Row */}
-                                    <tr className="border-b border-gray-100 dark:border-white/5 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors">
-                                      <td colSpan={columns.length + 1} className="px-5 py-3">
+                                    <tr className="border-b border-gray-100 dark:border-white/5 bg-gray-50/80 dark:bg-white/[0.02] hover:bg-gray-100 dark:hover:bg-white/[0.05] transition-colors">
+                                      <td colSpan={columns.length + 1} className="px-3 py-2">
                                         <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(6, minmax(90px, 1fr)) 100px 50px" }}>
 
                                           {/* Main Columns */}
@@ -732,8 +732,8 @@ export default observer(function ShipmentPage() {
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl w-4/5 max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="sticky top-0 border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-6 py-4 flex justify-between items-center">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <div className="sticky top-0 border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-4 py-2.5 flex justify-between items-center">
+              <h3 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
                 Details - {selectedItemForDetails.item_code}
               </h3>
               <button
@@ -745,13 +745,13 @@ export default observer(function ShipmentPage() {
             </div>
 
             {/* Modal Content */}
-            <div className="p-6 space-y-6">
+            <div className="p-4 space-y-3">
               {/* Main Item Information */}
               <div>
                 <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-4">
                   Item Information
                 </h4>
-                <div className="grid grid-cols-3 gap-6">
+                <div className="grid grid-cols-3 gap-3">
                   {itemColumns.map((col) => {
                     // Find the actual column in item data (case-insensitive)
                     const actualCol = itemsAllColumns.find(
@@ -819,7 +819,7 @@ export default observer(function ShipmentPage() {
                   <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-4">
                     Additional Details
                   </h4>
-                  <div className="grid grid-cols-3 gap-6">
+                  <div className="grid grid-cols-3 gap-3">
                     {availableDetailColumns.map((col) => {
                       // Find the actual column in item data (case-insensitive)
                       const actualCol = itemsAllColumns.find(
@@ -868,7 +868,7 @@ export default observer(function ShipmentPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="border-t border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-6 py-4 flex justify-end">
+            <div className="border-t border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 px-4 py-2.5 flex justify-end">
               <button
                 onClick={closeItemDetailsModal}
                 className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-medium text-sm"

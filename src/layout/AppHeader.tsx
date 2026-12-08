@@ -53,11 +53,11 @@ const AppHeader = observer(() => {
   }, []);
 
   return (
-    <header className="sticky top-0 flex w-full bg-white border-gray-200 z-40 dark:border-gray-800 dark:bg-gray-900 lg:border-b">
-      <div className="flex flex-col items-center justify-between grow lg:flex-row lg:px-6">
-        <div className="flex items-center justify-between w-full gap-2 px-3 py-2 border-b border-gray-200 dark:border-gray-800 sm:gap-4 lg:justify-normal lg:border-b-0 lg:px-0">
+    <header className="sticky top-0 flex w-full bg-white/90 backdrop-blur-md border-b border-gray-200/80 z-40 dark:border-gray-800 dark:bg-gray-900/90">
+      <div className="flex flex-col items-center justify-between grow lg:flex-row lg:px-4">
+        <div className="flex items-center justify-between w-full gap-2 px-3 py-1.5 border-b border-gray-200 dark:border-gray-800 sm:gap-3 lg:justify-normal lg:border-b-0 lg:px-0">
           <button
-            className="items-center justify-center w-10 h-10 text-gray-500 border-gray-200 rounded-lg z-99999 dark:border-gray-800 lg:flex dark:text-gray-400 lg:h-8 lg:w-8 lg:border lg:-ml-4"
+            className="items-center justify-center w-8 h-8 text-gray-500 border-gray-200 rounded-md z-99999 dark:border-gray-800 lg:flex dark:text-gray-400 lg:border hover:bg-gray-100 dark:hover:bg-white/5"
             onClick={handleToggle}
             aria-label="Toggle Sidebar"
           >
@@ -170,12 +170,12 @@ const AppHeader = observer(() => {
         </div>
         <div
           className={`${isApplicationMenuOpen ? "flex" : "hidden"
-            } items-center justify-between w-full gap-4 px-5 py-2 lg:flex shadow-theme-md lg:justify-end lg:px-0 lg:shadow-none`}
+            } items-center justify-between w-full gap-3 px-3 py-1.5 lg:flex lg:justify-end lg:px-0 lg:py-1.5`}
         >
           <Image
             width={100}
             height={40}
-            className="w-30 h-full"
+            className="h-8 w-auto"
             src={user?.roleId === 10 && user.userName !== "internal" ? "/images/logo/hyderabad_hardware_logo.png" : "/images/logo/allen_toys_logo.png"}
             alt="Logo"
           />

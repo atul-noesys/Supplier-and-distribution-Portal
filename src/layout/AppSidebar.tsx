@@ -89,7 +89,7 @@ const AppSidebar: React.FC = () => {
     navItems: NavItem[],
     menuType: "main" | "others"
   ) => (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex flex-col gap-0.5">
       {navItems.map((nav, index) => (
         <li key={nav.name}>
           {nav.subItems ? (
@@ -162,7 +162,7 @@ const AppSidebar: React.FC = () => {
                     : "0px",
               }}
             >
-              <ul className="mt-2 space-y-1 ml-3">
+              <ul className="mt-1 space-y-0.5 ml-2">
                 {nav.subItems.map((subItem) => (
                   <li key={subItem.name}>
                     <Link
@@ -266,7 +266,7 @@ const AppSidebar: React.FC = () => {
 
   return (
     <aside
-      className={`fixed mt-16 flex flex-col lg:mt-0 top-0 px-3 left-0 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r border-gray-200 
+      className={`fixed mt-12 flex flex-col lg:mt-0 top-0 px-2 left-0 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r border-gray-200/80 
         ${isExpanded || isMobileOpen
           ? "w-65"
           : isHovered
@@ -279,38 +279,36 @@ const AppSidebar: React.FC = () => {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className={`py-8 flex  ${!isExpanded && !isHovered ? "lg:justify-center" : "justify-start"
+        className={`py-3 flex  ${!isExpanded && !isHovered ? "lg:justify-center" : "justify-start"
           }`}
       >
-        <Link href="/">
+        <Link href="/" className="flex items-center">
           {isExpanded || isHovered || isMobileOpen ? (
             <>
               <Image
-                className="-mt-4"
                 src="https://cdn.infoveave.com/infoveave_lightbg.svg"
                 alt="Logo"
-                width={200}
-                height={50}
+                width={148}
+                height={36}
               />
             </>
           ) : (
             <Image
               src="https://cdn.infoveave.com/privacypolicy/infoveaveFlower.svg"
               alt="Logo"
-              width={45}
-              height={45}
-              className="-mt-3"
+              width={28}
+              height={28}
             />
           )}
         </Link>
       </div>
       <div className="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
-        <nav className="mb-6">
-          <div className="flex flex-col gap-4">
+        <nav className="mb-3">
+          <div className="flex flex-col gap-1">
             <div>
               <h2
-                className={`mb-4 text-xs uppercase flex leading-5 text-gray-400 ${!isExpanded && !isHovered
-                  ? "lg:justify-center"
+                className={`mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider flex leading-4 text-gray-400 ${!isExpanded && !isHovered
+                  ? "lg:justify-center lg:px-0"
                   : "justify-start"
                   }`}
               >

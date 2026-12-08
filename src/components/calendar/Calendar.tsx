@@ -148,7 +148,7 @@ const Calendar: React.FC = () => {
       <Modal
         isOpen={isOpen}
         onClose={closeModal}
-        className="max-w-[700px] p-6 lg:p-10"
+        className="max-w-[700px] p-4 lg:p-10"
       >
         <div className="flex flex-col px-2 overflow-y-auto custom-scrollbar">
           <div>
@@ -175,7 +175,7 @@ const Calendar: React.FC = () => {
                 />
               </div>
             </div>
-            <div className="mt-6">
+            <div className="mt-3">
               <label className="block mb-4 text-sm font-medium text-gray-700 dark:text-gray-400">
                 Event Color
               </label>
@@ -215,7 +215,7 @@ const Calendar: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-3">
               <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                 Enter Start Date
               </label>
@@ -230,7 +230,7 @@ const Calendar: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-3">
               <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                 Enter End Date
               </label>
@@ -245,7 +245,7 @@ const Calendar: React.FC = () => {
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-3 mt-6 modal-footer sm:justify-end">
+          <div className="flex items-center gap-3 mt-3 modal-footer sm:justify-end">
             <button
               onClick={closeModal}
               type="button"

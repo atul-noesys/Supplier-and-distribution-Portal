@@ -714,12 +714,12 @@ export default observer(function PurchaseOrderPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3 overflow-hidden">
+    <div className="space-y-3">
+      <div className="rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900 overflow-hidden">
         {/* Header with Title and Search */}
-        <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-6 py-4">
+        <div className="border-b border-gray-200 dark:border-white/5 bg-gray-50 dark:bg-white/5 px-4 py-2.5">
           <div className="flex justify-between items-center gap-4">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Purchase Orders</h2>
+            <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">Purchase Orders</h2>
             <div className="flex items-center gap-3 flex-1 max-w-115">
               <div className="relative flex-1">
                 <input
@@ -727,7 +727,7 @@ export default observer(function PurchaseOrderPage() {
                   placeholder="Search by PO number/Item name/Supplier name"
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2.25 pr-10 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none text-sm"
+                  className="h-8 w-full px-3 pr-8 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 placeholder:text-gray-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 text-sm"
                 />
                 {searchTerm && (
                   <button
@@ -742,7 +742,7 @@ export default observer(function PurchaseOrderPage() {
               {(user?.roleId !== 10 || user.userName === "internal") && (
                 <button
                   onClick={() => setIsAddPOModalOpen(true)}
-                  className="px-4 py-2.25 bg-blue-800 text-white text-sm font-medium rounded-lg hover:bg-blue-600 transition-colors whitespace-nowrap"
+                  className="h-8 px-3 bg-brand-600 text-white text-sm font-medium rounded-md hover:bg-brand-700 transition-colors whitespace-nowrap"
                 >
                   + {t('purchaseOrderPage.addPO')}
                 </button>
@@ -752,7 +752,7 @@ export default observer(function PurchaseOrderPage() {
         </div>
 
         {/* Content */}
-        <div className="px-6 py-4">
+        <div className="px-4 py-2.5">
           {isLoading ? (
             <div className="flex items-center justify-center py-8">
               <div className="animate-spin">
@@ -770,36 +770,36 @@ export default observer(function PurchaseOrderPage() {
               <p className="text-gray-600 dark:text-gray-400">No purchase orders found</p>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-lg border border-gray-200 dark:border-white/5 bg-white dark:bg-white/3">
+            <div className="overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-sm dark:border-white/10 dark:bg-gray-900">
               <div className="w-full">
                 <table className="w-full table-fixed">
                   <thead>
-                    <tr className="border-b border-blue-900 bg-blue-800 dark:bg-blue-700">
-                      <th className="px-5 py-3 text-left font-medium text-white text-xs uppercase tracking-wide">
+                    <tr className="border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800/70">
+                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
                         PO Number
                       </th>
-                      <th className="px-5 py-3 text-left font-medium text-white text-xs uppercase tracking-wide">
+                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
                         Issue Date
                       </th>
-                      <th className="px-5 py-3 text-left font-medium text-white text-xs uppercase tracking-wide">
+                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
                         Status
                       </th>
-                      <th className="px-5 py-3 text-left font-medium text-white text-xs uppercase tracking-wide">
+                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
                         Supplier Name
                       </th>
-                      <th className="px-5 py-3 text-left font-medium text-white text-xs uppercase tracking-wide">
+                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
                         Document
                       </th>
-                      <th className="px-5 py-3 text-left font-medium text-white text-xs uppercase tracking-wide">
+                      <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">
                         Remarks
                       </th>
                       {user?.roleId !== 10 && (
-                        <th className="px-5 py-3 text-left font-medium text-white text-xs uppercase tracking-wide" style={{ width: '100px' }}>
+                        <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider" style={{ width: '100px' }}>
                           Actions
                         </th>
                       )}
                       {user?.roleId === 10 && (
-                        <th className="px-5 py-3 text-left font-medium text-white text-xs uppercase tracking-wide" style={{ width: '175px' }}>
+                        <th className="px-3 py-2 text-left font-medium text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider" style={{ width: '175px' }}>
                           WO Created
                         </th>
                       )}
@@ -821,18 +821,18 @@ export default observer(function PurchaseOrderPage() {
                               {searchTerm ? highlightText(po.po_number, searchTerm) : po.po_number}
                             </div>
                           </td>
-                          <td className="px-5 py-4 text-gray-600 dark:text-gray-400 text-sm">
+                          <td className="px-3 py-2 text-gray-600 dark:text-gray-400 text-sm">
                             {po.po_issue_date ? new Date(po.po_issue_date).toLocaleDateString() : ""}
                           </td>
-                          <td className="px-5 py-4">
+                          <td className="px-3 py-2">
                             <Badge color={getStatusColor(po.po_status)} variant="solid">
                               {po.po_status.charAt(0).toUpperCase() + po.po_status.slice(1)}
                             </Badge>
                           </td>
-                          <td className="px-5 py-4 text-gray-600 dark:text-gray-400 text-sm">
+                          <td className="px-3 py-2 text-gray-600 dark:text-gray-400 text-sm">
                             {searchTerm ? highlightText(po.supplier_name || po.supplier_id, searchTerm) : (po.supplier_name || po.supplier_id)}
                           </td>
-                          <td className="pl-11 px-5 py-4 text-gray-600 dark:text-gray-400 text-sm">
+                          <td className="pl-11 px-3 py-2 text-gray-600 dark:text-gray-400 text-sm">
                             {po.document ? (
                               <button
                                 onClick={() => handleViewDocument(po.document!, undefined, po.step_history as string | null, po.po_number)}
@@ -845,11 +845,11 @@ export default observer(function PurchaseOrderPage() {
                               <AiOutlineEyeInvisible className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                             )}
                           </td>
-                          <td className="px-5 py-4 text-gray-600 dark:text-gray-400 text-sm truncate" title={po.remarks || "No remarks"}>
+                          <td className="px-3 py-2 text-gray-600 dark:text-gray-400 text-sm truncate" title={po.remarks || "No remarks"}>
                             {po.remarks || <span className="text-gray-400 dark:text-gray-500">-</span>}
                           </td>
                           {user?.roleId !== 10 && (
-                            <td className="px-5 py-4">
+                            <td className="px-3 py-2">
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -863,7 +863,7 @@ export default observer(function PurchaseOrderPage() {
                             </td>
                           )}
                           {user?.roleId === 10 && (
-                            <td className="px-5 py-4">
+                            <td className="px-3 py-2">
                               {itemsByPO[po.po_number]?.some((item) => item.work_order_created !== "Yes") ? (
                                 <button
                                   onClick={(e) => {
@@ -871,7 +871,7 @@ export default observer(function PurchaseOrderPage() {
                                     handleCreateMultipleWorkOrders(po.po_number);
                                   }}
                                   disabled={loadingPONumber === po.po_number}
-                                  className="flex items-center gap-1 px-3 py-1.5 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 disabled:bg-blue-400 disabled:cursor-not-allowed transition-colors"
+                                  className="flex items-center gap-1 px-3 py-1.5 bg-brand-600 text-white text-xs rounded-md hover:bg-brand-700 disabled:bg-blue-400 disabled:cursor-not-allowed transition-colors"
                                   title="Create Work Orders for all items"
                                 >
                                   {loadingPONumber === po.po_number ? (
@@ -892,18 +892,18 @@ export default observer(function PurchaseOrderPage() {
 
                         {expandedPOs.has(po.po_number) && itemsByPO[po.po_number] && itemsByPO[po.po_number].length > 0 && (
                           <>
-                            <tr className="border-b border-gray-100 dark:border-white/5 bg-blue-100 dark:bg-blue-900/40">
-                              <td colSpan={7} className="px-5 py-3">
-                                <div className="grid gap-6" style={{ gridTemplateColumns: '1.2fr 2fr 1fr 0.6fr 1fr 1fr 1.2fr 1.4fr 1.2fr' }}>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">Item Code</div>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">Item Name</div>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">Unit Price</div>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">Qty</div>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">Total</div>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">Document</div>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">Remarks</div>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">Status</div>
-                                  <div className="font-semibold text-blue-900 dark:text-blue-100 text-xs uppercase tracking-wide">WO Created</div>
+                            <tr className="border-b border-gray-100 dark:border-white/5 bg-gray-100/70 dark:bg-white/[0.04]">
+                              <td colSpan={7} className="px-3 py-2">
+                                <div className="grid gap-3" style={{ gridTemplateColumns: '1.2fr 2fr 1fr 0.6fr 1fr 1fr 1.2fr 1.4fr 1.2fr' }}>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Item Code</div>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Item Name</div>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Unit Price</div>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Qty</div>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Total</div>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Document</div>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Remarks</div>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">Status</div>
+                                  <div className="font-semibold text-gray-500 dark:text-gray-400 text-[11px] uppercase tracking-wider">WO Created</div>
                                 </div>
                               </td>
                             </tr>
@@ -913,10 +913,10 @@ export default observer(function PurchaseOrderPage() {
                               return (
                                 <tr
                                   key={item.ROWID}
-                                  className="border-b border-gray-100 dark:border-white/5 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors"
+                                  className="border-b border-gray-100 dark:border-white/5 bg-gray-50/80 dark:bg-white/[0.02] hover:bg-gray-100 dark:hover:bg-white/[0.05] transition-colors"
                                 >
-                                  <td colSpan={7} className="px-5 py-4">
-                                    <div className="grid gap-6 text-sm" style={{ gridTemplateColumns: '1.2fr 2fr 1fr 0.6fr 1fr 1fr 1.2fr 1.4fr 1.2fr' }}>
+                                  <td colSpan={7} className="px-3 py-2">
+                                    <div className="grid gap-3 text-sm" style={{ gridTemplateColumns: '1.2fr 2fr 1fr 0.6fr 1fr 1fr 1.2fr 1.4fr 1.2fr' }}>
                                       <div className="text-gray-700 dark:text-gray-300">{item.item_code}</div>
                                       <div className="text-gray-700 dark:text-gray-300">
                                         {searchTerm ? highlightText(item.item, searchTerm) : item.item}
@@ -981,7 +981,7 @@ export default observer(function PurchaseOrderPage() {
                                               <button
                                                 onClick={() => handleCreateWorkOrder(item)}
                                                 disabled={loadingItemROWID === item.ROWID}
-                                                className="flex items-center gap-1 px-3 py-1.5 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 disabled:bg-blue-400 disabled:cursor-not-allowed transition-colors"
+                                                className="flex items-center gap-1 px-3 py-1.5 bg-brand-600 text-white text-xs rounded-md hover:bg-brand-700 disabled:bg-blue-400 disabled:cursor-not-allowed transition-colors"
                                                 title="Create Work Order"
                                               >
                                                 {loadingItemROWID === item.ROWID ? (

@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${outfit.className} dark:bg-gray-900`} suppressHydrationWarning>
+      <body className={`${outfit.className} dark:bg-gray-950`} suppressHydrationWarning>
         <AppInitializer />
         <PageTransitionProvider>
           <Suspense fallback={null}>

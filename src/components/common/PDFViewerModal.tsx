@@ -182,7 +182,7 @@ export default function PDFViewerModal({
       <div className="bg-white dark:bg-gray-900 rounded-lg shadow-xl w-5/6 h-[90vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-200 dark:border-gray-700 px-4 py-3">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
+          <h2 className="text-[15px] font-semibold tracking-tight text-gray-900 dark:text-white">
             {headerName || (currentDocument ? currentDocument.split('/').pop() : "Document Viewer")}
           </h2>
           <button
@@ -381,7 +381,7 @@ export default function PDFViewerModal({
                 </div>
                 <div className={`flex-1 flex flex-col min-h-0 p-4 transition-opacity ${isVersionCollapsed ? 'opacity-0 duration-0' : 'opacity-100 duration-300 delay-300'
                   }`}>
-                  <div className="border border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden flex flex-col min-h-0">
+                  <div className="border border-gray-200 dark:border-gray-700 rounded-md focus:border-brand-400 focus:ring-2 focus:ring-brand-500/15 overflow-hidden flex flex-col min-h-0">
                     {/* Header */}
                     <div className="sticky top-0 bg-linear-to-r from-blue-700 to-blue-800 dark:from-blue-800 dark:to-blue-900 z-10 flex shrink-0">
                       <div className="px-2 py-2.5 text-left text-xs font-semibold text-white uppercase tracking-wide border border-blue-500 w-40 shrink-0">Field</div>

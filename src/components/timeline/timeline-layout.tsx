@@ -103,7 +103,7 @@ export const TimelineLayout = ({
                                   changeIndex % 2 === 0
                                     ? 'bg-white dark:bg-gray-800'
                                     : 'bg-gray-50 dark:bg-gray-800/50'
-                                } hover:bg-blue-50 dark:hover:bg-gray-700/50 transition-colors`}
+                                } hover:bg-gray-50 dark:hover:bg-white/5 transition-colors`}
                               >
                                 <td className="px-4 py-3 align-top">
                                   <span className="font-medium bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-2.5 py-1 rounded-md inline-block whitespace-nowrap">
