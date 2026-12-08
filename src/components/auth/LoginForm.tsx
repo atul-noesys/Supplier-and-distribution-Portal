@@ -50,7 +50,12 @@ export default function LogInForm() {
       console.log("Login response:", result, "Status:", response.status);
 
       if (!response.ok) {
-        const errorMsg = result.message || result.details || "Login failed";
+        const details = result.details;
+        const detailMsg =
+          typeof details === "string"
+            ? details
+            : details?.error_description || details?.error;
+        const errorMsg = result.message || detailMsg || "Login failed";
         throw new Error(errorMsg);
       }
 
