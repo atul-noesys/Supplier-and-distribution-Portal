@@ -1,4 +1,3 @@
-
 import { ThemeProvider } from "@/context/ThemeContext";
 import React from "react";
 
@@ -8,11 +7,9 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative z-1 bg-[#f3f5f8] dark:bg-gray-950">
+    <div className="relative z-1 min-h-screen bg-[#f5f7fb] dark:bg-gray-950">
       <ThemeProvider>
-        <div className="relative flex w-full h-screen flex-col justify-center bg-[#f3f5f8] dark:bg-gray-950">
-          {children}
-        </div>
+        <div className="relative min-h-screen w-full">{children}</div>
       </ThemeProvider>
     </div>
   );

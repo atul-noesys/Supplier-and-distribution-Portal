@@ -2,8 +2,10 @@
 
 @import "@infoveave/design-system/styles.css";
 
-@source "./app/**/*.{ts,tsx}";
-@source "./components/**/*.{ts,tsx}";
+@source "./**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";
+@source "../layout/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
 @source "../../packages/*/src/**/*.{ts,tsx}";
 /* Scan external packages that use Tailwind but ship without CSS */
 @source "../../node_modules/@infoveave/ai-client/dist/**/*.{js,mjs}";
@@ -773,4 +775,97 @@ span.flatpickr-weekday,
     0 1px 2px 0 rgba(16, 24, 40, 0.06);
   opacity: 0.8;
   cursor: grabbing; /* Changes the cursor to indicate dragging */
+}
+
+/* Login page */
+.login-shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.14), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(29, 78, 216, 0.1), transparent 28%),
+    linear-gradient(180deg, #f5f7fb 0%, #e8eef8 100%);
+}
+
+.dark .login-shell {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.18), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.12), transparent 28%),
+    linear-gradient(180deg, #030712 0%, #111827 100%);
+}
+
+.login-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(10px);
+}
+
+.login-orb-a {
+  top: -5rem;
+  left: -4rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(59, 130, 246, 0.18);
+}
+
+.login-orb-b {
+  right: -4rem;
+  bottom: -6rem;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(30, 64, 175, 0.14);
+}
+
+.login-center {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 26rem;
+}
+
+.login-card {
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 1.75rem;
+  box-shadow:
+    0 18px 40px -24px rgba(15, 23, 42, 0.35),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+  backdrop-filter: blur(10px);
+}
+
+.dark .login-card {
+  border-color: rgba(55, 65, 81, 0.9);
+  background: rgba(17, 24, 39, 0.92);
+}
+
+.login-field {
+  height: 2.75rem !important;
+  border-radius: 0.75rem !important;
+  border-color: #e5e7eb !important;
+  background: #fff !important;
+  padding-left: 0.9rem !important;
+  padding-right: 0.9rem !important;
+  box-shadow: none !important;
+}
+
+.login-field:focus {
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12) !important;
+}
+
+.login-field-password {
+  padding-right: 2.75rem !important;
+}
+
+.dark .login-field {
+  border-color: #374151 !important;
+  background: #111827 !important;
 }
