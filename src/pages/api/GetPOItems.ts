@@ -1,23 +1,33 @@
-import type { NextApiRequest, NextApiResponse } from "next";
-import axios from "axios";
+import type { NextRequest } from "next/server";
 import { INFOVEAVE_BASE_URL } from "@/lib/infoveave";
 
+export const runtime = "edge";
+
 /** Same IgnisPlan get-data endpoint, fixed form 67 for PO items. */
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
-) {
-  if (req.method !== "POST") {
-    return res.status(405).json({
-      message: "Method not allowed",
-      details: "Please use POST",
-    });
+export default async function handler(request: NextRequest) {
+  if (request.method !== "POST") {
+    return new Response(
+      JSON.stringify({
+        message: "Method not allowed",
+        details: "Please use POST",
+      }),
+      {
+        headers: { "content-type": "application/json" },
+        status: 405,
+      },
+    );
   }
 
   try {
-    const authHeader = req.headers.authorization;
+    const authHeader = request.headers.get("Authorization");
     if (!authHeader) {
-      return res.status(401).json({ message: "Authorization header is required" });
+      return new Response(
+        JSON.stringify({ message: "Authorization header is required" }),
+        {
+          headers: { "content-type": "application/json" },
+          status: 401,
+        },
+      );
     }
 
     const payload = {
@@ -27,35 +37,56 @@ export default async function handler(
       take: 200,
     };
 
-    const { data } = await axios.post(
+    const response = await fetch(
       `${INFOVEAVE_BASE_URL}/api/v10/ngauge/forms/67/get-data`,
-      payload,
       {
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: authHeader,
         },
+        body: JSON.stringify(payload),
       },
     );
 
-    return res.status(200).json({
-      message: "Fetched Data Successfully",
-      data: data?.data ?? data,
-      TotalRowCount: data?.TotalRowCount,
-    });
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      console.error("GetPOItems upstream error:", error.response?.status, error.response?.data);
-      return res.status(error.response?.status || 502).json({
-        message: "Failed to fetch data",
-        details: error.response?.data ?? error.message,
-      });
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.error("GetPOItems upstream error:", response.status, data);
+      return new Response(
+        JSON.stringify({
+          message: "Failed to fetch data",
+          details: data,
+        }),
+        {
+          headers: { "content-type": "application/json" },
+          status: response.status || 502,
+        },
+      );
     }
 
+    return new Response(
+      JSON.stringify({
+        message: "Fetched Data Successfully",
+        data: data?.data ?? data,
+        TotalRowCount: data?.TotalRowCount,
+      }),
+      {
+        headers: { "content-type": "application/json" },
+        status: 200,
+      },
+    );
+  } catch (error) {
     console.error("GetPOItems proxy error:", error);
-    return res.status(500).json({
-      message: "Failed to fetch data",
-      details: error instanceof Error ? error.message : "Unknown error",
-    });
+    return new Response(
+      JSON.stringify({
+        message: "Failed to fetch data",
+        details: error instanceof Error ? error.message : "Unknown error",
+      }),
+      {
+        headers: { "content-type": "application/json" },
+        status: 500,
+      },
+    );
   }
 }
