@@ -35,15 +35,15 @@ interface PurchaseOrderItem {
   quantity: number;
   status: string;
   step_name: string;
-  document: string;
-  work_order_created: string;
+  document: string | null;
+  work_order_created: string | null;
   InfoveaveBatchId: number;
   ROWID: number;
   total?: number;
   po_status?: string;
   supplier_id?: string;
   remarks?: string;
-  supplier_name?: string;
+  supplier_name?: string | null;
   step_history?: string | null;
   [key: string]: any;
 }
