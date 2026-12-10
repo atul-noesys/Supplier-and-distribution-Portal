@@ -1,0 +1,1 @@
+import{b as e,j as n}from"./icons.DQkRIt_D.js";var s=(t=>(t[t.Word=0]="Word",t[t.Excel=1]="Excel",t[t.PowerPoint=2]="PowerPoint",t))(s||{});const r=e.createContext({host:1}),x=({children:t})=>{const o=typeof Word<"u"?0:typeof Excel<"u"?1:2;return n.jsx(r.Provider,{value:{host:o},children:t})},a=()=>e.useContext(r);export{x as H,s as a,a as u};

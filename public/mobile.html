@@ -14,41 +14,35 @@
       const params = new URLSearchParams(window.location.search);
       const idParam = params.get("infoboardId");
       const infoboardId = idParam !== null ? Number(idParam) || 5 : 5;
+      const fitModeParam = params.get("fitMode");
+      const fitMode = fitModeParam === "Height" ? "Height" : "Width";
       const token = localStorage.getItem("access_token");
 
       window.RenderInfoboard({
-        tenant: "acmehealth",
+        tenant: "ignis",
         token: token,
         applicationUrl: "infoveave.app",
         infoboardId: infoboardId,
         dateRange: null,
         view: "Desktop",
-        fitMode: "Height",
+        fitMode: fitMode,
       });
     });
   </script>
-  <script type="module" crossorigin src="/v8/assets/mobile-app.CzPfnRs5.js"></script>
-  <link rel="modulepreload" crossorigin href="/v8/assets/charts.D6xE-8ZL.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/draw.1LjimNmP.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/icons.S3_PtPfx.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/pivot.CceBwBAf.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/pdf.-AIUeXwf.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/graphql.Cpd2svOc.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/vi-VN-M7AON7JQ.CEnHVn7J.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/result-helper.BcR65Z3h.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/id-ID-SAP4L64H.D_vNX_Jj.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/ordinal-B6-f3MAq.DAOx55Wy.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/description-full-view.molymfGL.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/index.DOckRUbR.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/Kbd.BGXppedP.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/ColorInput.Bis6sSEy.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/context-menu.jbeuetSk.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/index.x2jff3OY.js">
-  <link rel="modulepreload" crossorigin href="/v8/assets/viewer.CMMRCWEL.js">
-  <link rel="stylesheet" crossorigin href="/v8/assets/id-ID-SAP4L64H.pT8MxOyM.css">
-  <link rel="stylesheet" crossorigin href="/v8/assets/description-full-view.zWHgzPa7.css">
-  <link rel="stylesheet" crossorigin href="/v8/assets/result-helper.D8QOaIiW.css">
-  <link rel="stylesheet" crossorigin href="/v8/assets/mobile-app.x36n6o7y.css">
+  <script type="module" crossorigin src="/v8/assets/mobile-app.Dnhkl3SO.js"></script>
+  <link rel="modulepreload" crossorigin href="/v8/assets/icons.DQkRIt_D.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/charts.SqwbFiAJ.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/pdf.Cryo77-C.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/draw.BlDLbm-c.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/init-Co4dhKfe-CyrdepFr.Bsf1UHh-.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/image-7KUKJ7J4.DMlyuXrQ.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/result-helper.rc_9BNzE.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/vi-VN-M7AON7JQ.DwdeiJ5C.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/react-split.es.CYluHaIv.js">
+  <link rel="modulepreload" crossorigin href="/v8/assets/viewer.DOqyMqQv.js">
+  <link rel="stylesheet" crossorigin href="/v8/assets/init-Co4dhKfe-CyrdepFr.DXbBjeE7.css">
+  <link rel="stylesheet" crossorigin href="/v8/assets/react-split.CUZRV4Z8.css">
+  <link rel="stylesheet" crossorigin href="/v8/assets/mobile-app.CSv7QOcO.css">
 </head>
 
 <body data-show="mobile">

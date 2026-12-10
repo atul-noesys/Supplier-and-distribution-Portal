@@ -1,0 +1,1 @@
+import{a as i}from"./arc-BIklaKH7-BvpF42dE.BQ-Wrxnl.js";function e(c,t){c.accDescr&&t.setAccDescription?.(c.accDescr),c.accTitle&&t.setAccTitle?.(c.accTitle),c.title&&t.setDiagramTitle?.(c.title)}i(e,"populateCommonDb");export{e as t};
